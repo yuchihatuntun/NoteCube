@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "blog/Verilog/verilog-enhancement-01.md",
+                "file": "blog/WiLS/Direction Selection Analysis.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "verilog-enhancement-01"
+              "title": "Direction Selection Analysis"
             }
           }
         ]
@@ -73,8 +73,24 @@
               "icon": "lucide-bookmark",
               "title": "书签"
             }
+          },
+          {
+            "id": "41346bef17b6733d",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "blog/WiLS/Direction Selection Analysis.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Direction Selection Analysis 的大纲"
+            }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -95,7 +111,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "blog/Verilog/verilog-enhancement-01.md",
+                "file": "blog/WiLS/Direction Selection Analysis.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -105,7 +121,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "verilog-enhancement-01 的反向链接列表"
+              "title": "Direction Selection Analysis 的反向链接列表"
             }
           },
           {
@@ -150,21 +166,6 @@
               "icon": "lucide-archive",
               "title": "添加笔记属性"
             }
-          },
-          {
-            "id": "41346bef17b6733d",
-            "type": "leaf",
-            "state": {
-              "type": "outline",
-              "state": {
-                "file": "blog/Verilog/verilog-enhancement-01.md",
-                "followCursor": false,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-list",
-              "title": "verilog-enhancement-01 的大纲"
-            }
           }
         ]
       }
@@ -186,8 +187,13 @@
   },
   "active": "b7a837a9d7445072",
   "lastOpenFiles": [
+    "未命名.md",
+    "blog/WiLS/Direction Selection Analysis.md",
     "blog/AI_Note/Linear-Neural-Network.md",
+    "2025-12-03.md",
+    "blog/cover/cover_13.png",
     "blog/Verilog/verilog-enhancement-01.md",
+    "blog/WiLS",
     "blog/Verilog",
     "blog/未命名.md"
   ]
