@@ -3,7 +3,7 @@ title: "Shell"
 description: "The basic handbook of shell"
 image: "../cover/cover_missing.png"
 publishDate: "2026-12-23"
-tags: ["MIT-Class","2026"]
+tags: ["MIT-Missing-Semester","2026"]
 ---
 
 在 Linux 和 macOS 上，这通常会打开 'Bourne Again Shell'，简称 'bash'。它是最广泛使用的 Shell 之一，语法与许多其他 Shell 类似。
@@ -22,3 +22,63 @@ $ 表示当前不是 root 用户。
 xurlin@tuntundeMacBook-Air ~ % date
 2026年12月23日 星期三 20时16分59秒 CST
 ```
+
+### `man`指令入门
+
+> 爱来自[一生一芯](https://ysyx.oscc.cc/docs/ics-pa/man.html)
+
+### Linux 入门教程
+
+> 爱来自[一生一芯](https://ysyx.oscc.cc/docs/ics-pa/linux.html)
+
+#### 使用 Makefile 管理工程
+
+大规模的工程中通常含有==几十甚至成百上千个源文件==(Linux内核源码有25000+的源文件), 分别键入命令对它们进行编译是十分低效的。
+
+Linux提供了一个高效管理工程文件的工具: **GNU Make**. 
+
+**例子：**在hello.c所在目录下新建一个文件Makefile, 输入以下内容并保存:
+
+```cmake
+hello:hello.c
+	gcc hello.c -o hello	# 注意开头是tab, 而不是空格
+
+.PHONY: clean
+
+clean:
+	rm hello	# 注意开头是tab, 而不是空格
+```
+
+返回命令行, 键入`make`, 你会发现`make`程序调用了`gcc`进行编译
+
+`make`命令一般规则：
+
+```cmake
+目标文件名:依赖文件列表
+	用于生成目标文件的命令序列   
+```
+
+**逐行解释上面的 `hello` 例子：**
+
+```cmake
+hello:hello.c
+	gcc hello.c -o hello	# 注意开头是tab, 而不是空格
+```
+
+- `hello:hello.c` —— 定义一条规则，冒号左边是**目标**（要生成的文件 `hello`），冒号右边是**依赖**（生成它所需的 `hello.c`）。含义是：要得到 `hello`，需要 `hello.c`。
+- `gcc hello.c -o hello` —— 这是生成目标的**命令**：调用 `gcc` 把 `hello.c` 编译成可执行文件 `hello`。**行首必须是 Tab 缩进**，用空格 `make` 会报错 `missing separator`。
+- 当你键入 `make` 时，`make` 会检查 `hello` 是否存在：若不存在，或 `hello.c` 比 `hello` 更新（修改时间更晚），就执行上面的 `gcc` 命令重新编译；否则提示 `make: 'hello' is up to date.` 并跳过。
+
+```cmake
+.PHONY: clean
+
+clean:
+	rm hello	# 注意开头是tab, 而不是空格
+```
+
+- `.PHONY: clean` —— 声明 `clean` 是一个**伪目标**（phony target）：它不对应真实存在的文件，只是一个“命令别名”。这样即使目录下恰好有个叫 `clean` 的文件，`make clean` 也依然会执行。
+- `clean:` —— 定义 `clean` 目标，它没有依赖文件。
+- `rm hello` —— 执行该目标时的命令，即删除生成的可执行文件 `hello`。
+
+所以整个 `Makefile` 提供了两个入口：`make`（默认执行第一条规则，编译出 `hello`）和 `make clean`（清理构建产物）。
+
